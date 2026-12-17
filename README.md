@@ -44,7 +44,7 @@
 | [sw-story-structure](skills/sw-story-structure/SKILL.md) | 1.0.0 | 规划、诊断或修改故事和剧本结构，处理分幕、节拍、场景功能、人物弧线与结局，或比较编剧理论 |
 | [unreal-mcp](skills/unreal-mcp/SKILL.md) | 1.0.0 | 用 Epic 官方 Unreal MCP 在现有虚幻工程中制作关卡镜头 |
 | [video-production-coordination](skills/video-production-coordination/SKILL.md) | 1.0.2 | 在 Codex 中从现行脚本、分镜或 PR 序列接手视频制作统筹（导演台），协调资产和视频对话、按组登记 HTML 或指定的飞书多维表、回补素材与生成稿 |
-| [video-review](skills/video-review/SKILL.md) | 2.2.4 | 按委托审阅本地短视频、对照版本、定位用户指出的问题，或转写视频及已对齐音轨中的对白 |
+| [video-review](skills/video-review/SKILL.md) | 2.2.5 | 仅供 GPT-6.2 及以下版本审阅短视频、对照版本、定位问题和转写对白。GPT-6.3 直接使用原生视频理解 |
 | [video-upscale-remix](skills/video-upscale-remix/SKILL.md) | 1.0.0 | 在 Windows 上做视频超分回混、用原片和同源 2K 接续回混、补交原版或 _repair、将已有 Repair 翻回原方向，或换机接入 ComfyUI、AE Quick De |
 | [wow-alterac-valley](skills/wow-alterac-valley/SKILL.md) | 0.1.17 | 在 Windows 魔兽世界协助奥特兰克山谷、暗矛群岛、战歌峡谷和阿拉希盆地代排、进出场与推进 |
 | [wow-auras](skills/wow-auras/SKILL.md) | 1.0.0 | 为魔兽世界 WeakAuras（WA）和无限服 ForeverAuras（FA）制作、修改、迁移、解释和调试光环 |

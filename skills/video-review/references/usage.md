@@ -1,6 +1,8 @@
 # Video Review
 
-本地短视频审阅入口。读取视频，输出带真实时间的总览图、独立帧和一行 JSON，供 agent 做画面分析、版本对照和局部复查；按需增加对白自动转写。源视频和用户音轨只读，默认产物在 `~/.codex/cache/video-review`。
+以下命令仅供 GPT-6.2 及以下版本使用。GPT-6.3 直接用原生视频理解，跳过本地工具。
+
+本地工具读取视频，输出带真实时间的总览图、独立帧和一行 JSON，供 agent 做画面分析、版本对照和局部复查，按需增加对白自动转写。源视频和用户音轨只读，默认产物在 `~/.codex/cache/video-review`。
 
 当前工具版本为 `2.2.4`，JSON 主版本为 `2`。主要面向 30 秒以内短片。默认 `--audio off`。`--audio speech` 使用本地 whisper.cpp CPU、Whisper small-q5_1 与 Silero VAD 转写对白。
 
