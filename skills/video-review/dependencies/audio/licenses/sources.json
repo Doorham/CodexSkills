@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-10-22",
+  "models": [
+    {
+      "model": "Whisper small multilingual, ggml Q5_1",
+      "model_file": "ggml-small-q5_1.bin",
+      "model_sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "model_url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin",
+      "license": "MIT",
+      "license_file": "WHISPER_MODEL_LICENSE.txt",
+      "license_url": "https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE",
+      "license_sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+      "license_bytes": 1063,
+      "upstream_repository": "openai/whisper",
+      "upstream_revision": "86098128c0b4f24f0e2aa2994de830614b474227",
+      "upstream_tag": null,
+      "weight_license_basis": "Official OpenAI README explicitly applies MIT to both code and model weights; pinned ggml model card also declares MIT.",
+      "official_readme": {
+        "url": "https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/README.md",
+        "sha256": "38c180c2a8d8ba628a3e131ad42bf06c8a51bb681efb30fbe28d5a0f4b65f288"
+      },
+      "converted_model_card": {
+        "url": "https://huggingface.co/ggerganov/whisper.cpp/raw/5359861c739e955e79d9a303bcbc70fb988958b1/README.md",
+        "sha256": "21fd967098804f33fc84e803fb0e5ab7666d71801f4027cf28a65e7af09c1758"
+      }
+    },
+    {
+      "model": "Silero VAD v6.2.0, ggml",
+      "model_file": "ggml-silero-v6.2.0.bin",
+      "model_sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987",
+      "model_url": "https://huggingface.co/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v6.2.0.bin",
+      "license": "MIT",
+      "license_file": "SILERO_VAD_LICENSE.txt",
+      "license_url": "https://raw.githubusercontent.com/snakers4/silero-vad/be95df9152c0d7618fa1edfeb296fc3dae32376f/LICENSE",
+      "license_sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+      "license_bytes": 1075,
+      "upstream_repository": "snakers4/silero-vad",
+      "upstream_revision": "be95df9152c0d7618fa1edfeb296fc3dae32376f",
+      "upstream_tag": "v6.2",
+      "weight_license_basis": "Official Silero VAD v6.2 README describes the pretrained VAD under MIT; pinned ggml model card also declares MIT.",
+      "official_readme": {
+        "url": "https://raw.githubusercontent.com/snakers4/silero-vad/be95df9152c0d7618fa1edfeb296fc3dae32376f/README.md",
+        "sha256": "9700241a6930ca78cb0cfe9f82862cf63ca2d8152a5947e135d5b95747ddbecf"
+      },
+      "converted_model_card": {
+        "url": "https://huggingface.co/ggml-org/whisper-vad/raw/9ffd54a1e1ee413ddf265af9913beaf518d1639b/README.md",
+        "sha256": "6c1077880c654e84e103c34d2f7560e058ee62fecd2bc868db0249641c5d247e"
+      }
+    }
+  ]
+}

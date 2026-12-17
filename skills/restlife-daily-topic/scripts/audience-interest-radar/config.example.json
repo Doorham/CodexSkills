@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.1",
+  "market": {
+    "region_code": "US",
+    "language": "en",
+    "timezone_offset": "+08:00"
+  },
+  "collection": {
+    "min_query_count": 20,
+    "max_query_count": 30,
+    "lookback_days": 90,
+    "results_per_query": 25,
+    "comments_per_video": 20,
+    "comment_video_limit_per_motif_segment": 8,
+    "request_timeout_seconds": 20,
+    "request_pause_seconds": 0.05
+  },
+  "thresholds": {
+    "short_max_seconds": 180,
+    "ultra_short_max_seconds": 45,
+    "bulk_ultra_short_count": 3,
+    "duplicate_title_similarity": 0.92,
+    "minimum_query_overlap": 0.16
+  },
+  "scoring": {
+    "weights": {
+      "view_velocity": 0.22,
+      "engagement_rate": 0.18,
+      "desire_comment_ratio": 0.30,
+      "cross_query_support": 0.15,
+      "recency": 0.15
+    },
+    "noise_penalty_weight": 0.35,
+    "minimum_support_videos": 2,
+    "minimum_distinct_queries": 2,
+    "minimum_multi_query_support_videos": 1,
+    "minimum_desire_comments": 1,
+    "minimum_candidate_score": 0.35,
+    "medium_confidence_score": 0.48,
+    "high_confidence_score": 0.70,
+    "max_support_videos": 5,
+    "max_comment_evidence": 5
+  },
+  "queries": [
+    {"id": "offgrid-01", "motif_id": "authentic-offgrid-home", "motif_label": "真实离网家园与亲手建造", "query": "off grid homestead tour"},
+    {"id": "offgrid-02", "motif_id": "authentic-offgrid-home", "motif_label": "真实离网家园与亲手建造", "query": "building our off grid home"},
+    {"id": "offgrid-03", "motif_id": "authentic-offgrid-home", "motif_label": "真实离网家园与亲手建造", "query": "self built homestead family"},
+    {"id": "offgrid-04", "motif_id": "authentic-offgrid-home", "motif_label": "真实离网家园与亲手建造", "query": "real off grid cabin build"},
+    {"id": "offgrid-05", "motif_id": "authentic-offgrid-home", "motif_label": "真实离网家园与亲手建造", "query": "living off grid full time"},
+    {"id": "offgrid-06", "motif_id": "authentic-offgrid-home", "motif_label": "真实离网家园与亲手建造", "query": "homestead house build progress"},
+
+    {"id": "garden-01", "motif_id": "productive-family-garden", "motif_label": "供给家庭生活的花园", "query": "family food garden tour"},
+    {"id": "garden-02", "motif_id": "productive-family-garden", "motif_label": "供给家庭生活的花园", "query": "backyard garden feeds family"},
+    {"id": "garden-03", "motif_id": "productive-family-garden", "motif_label": "供给家庭生活的花园", "query": "productive kitchen garden home"},
+    {"id": "garden-04", "motif_id": "productive-family-garden", "motif_label": "供给家庭生活的花园", "query": "small homestead garden harvest"},
+    {"id": "garden-05", "motif_id": "productive-family-garden", "motif_label": "供给家庭生活的花园", "query": "year round vegetable garden family"},
+    {"id": "garden-06", "motif_id": "productive-family-garden", "motif_label": "供给家庭生活的花园", "query": "home orchard and vegetable garden tour"},
+
+    {"id": "oasis-01", "motif_id": "private-home-oasis", "motif_label": "普通住宅改造成私人绿洲", "query": "ordinary backyard transformed into oasis"},
+    {"id": "oasis-02", "motif_id": "private-home-oasis", "motif_label": "普通住宅改造成私人绿洲", "query": "small home garden makeover tour"},
+    {"id": "oasis-03", "motif_id": "private-home-oasis", "motif_label": "普通住宅改造成私人绿洲", "query": "tiny courtyard garden transformation"},
+    {"id": "oasis-04", "motif_id": "private-home-oasis", "motif_label": "普通住宅改造成私人绿洲", "query": "suburban backyard private retreat"},
+    {"id": "oasis-05", "motif_id": "private-home-oasis", "motif_label": "普通住宅改造成私人绿洲", "query": "budget backyard oasis before after"},
+    {"id": "oasis-06", "motif_id": "private-home-oasis", "motif_label": "普通住宅改造成私人绿洲", "query": "small patio lush garden makeover"},
+
+    {"id": "rural-01", "motif_id": "rural-slow-living", "motif_label": "乡间慢生活", "query": "realistic rural slow living vlog"},
+    {"id": "rural-02", "motif_id": "rural-slow-living", "motif_label": "乡间慢生活", "query": "quiet country life daily routine"},
+    {"id": "rural-03", "motif_id": "rural-slow-living", "motif_label": "乡间慢生活", "query": "simple living in the countryside"},
+    {"id": "rural-04", "motif_id": "rural-slow-living", "motif_label": "乡间慢生活", "query": "rural home seasonal chores"},
+    {"id": "rural-05", "motif_id": "rural-slow-living", "motif_label": "乡间慢生活", "query": "country cottage slow life no luxury"},
+    {"id": "rural-06", "motif_id": "rural-slow-living", "motif_label": "乡间慢生活", "query": "family life on a small rural homestead"}
+  ]
+}

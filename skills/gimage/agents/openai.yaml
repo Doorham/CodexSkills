@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gimage · GPT Image 提示词"
+  short_description: "撰写与诊断 GPT Image 完整提示词，保留参考用途与正反案例标注"
+  default_prompt: "使用 $gimage，沿用我已指定的型号和参考用途，把我的需求写成一份完整、可直接复制的 GPT Image 提示词。"

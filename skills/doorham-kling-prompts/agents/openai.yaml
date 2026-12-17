@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doorham Kling Prompts"
+  short_description: "创建、审校并持续维护生产可用的可灵图片与视频提示词工作流"
+  default_prompt: "使用 $doorham-kling-prompts，将我的创作要求转换成适配当前可灵模型的完整提示词。"

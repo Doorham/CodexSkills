@@ -1,0 +1,3 @@
+interface:
+  display_name: "抖音视频下载"
+  short_description: "把抖音分享链接保存为本地 MP4，或按作者主页批量下载并按作品 ID 续传"

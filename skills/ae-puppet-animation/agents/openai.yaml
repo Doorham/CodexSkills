@@ -1,0 +1,4 @@
+interface:
+  display_name: "AE 动画学习与制作"
+  short_description: "学习完整 AE 工程，按角色规范制作 Puppet 动画并保留可追溯证据"
+  default_prompt: "使用 $ae-puppet-animation 学习指定 AE 工程或制作角色动画，遵循角色规格、保留当前会话并区分已验证结论与待学习内容。"

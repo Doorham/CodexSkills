@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计任务书"
+  short_description: "先上传参数与图片，读完再核实，完整规划并确认后交付 UD 任务书"
+  default_prompt: "使用 $design-brief，先提示上传资料的注意事项并等我发来参数文档和参考图，已有附件则直接读取，读完后再集中核实缺项，完整进行类目分析、功能区规划、艺术指导与逐屏设计，和我讨论收口后撰写完整 Markdown 任务书，不先输出待填 MD。"

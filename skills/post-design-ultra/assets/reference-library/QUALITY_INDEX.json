@@ -1,0 +1,110 @@
+{
+  "index_type": "pdu-reference-library-quality-index",
+  "root": ".",
+  "policy": {
+    "default_validation_status": "public-reference",
+    "production_validated_rule": "Requires an internal approval record with project scope and reuse permission.",
+    "load_rule": "Search the index, inspect two or three candidates, then open only selected preview/spec/source files."
+  },
+  "groups": [
+    {
+      "name": "iconoir",
+      "files": 1673,
+      "bytes": 1347887,
+      "extensions": {
+        ".svg": 1671,
+        "[none]": 1,
+        ".md": 1
+      },
+      "license_files": [
+        "LICENSE"
+      ],
+      "license": "MIT",
+      "use": [
+        "consistent functional icons"
+      ],
+      "validation_status": "public-reference",
+      "svg_icons": 1671
+    },
+    {
+      "name": "ppt-master",
+      "files": 9168,
+      "bytes": 624354486,
+      "extensions": {
+        ".svg": 8415,
+        ".md": 424,
+        ".png": 242,
+        ".jpg": 29,
+        ".json": 28,
+        ".pptx": 21,
+        ".csv": 8,
+        "[none]": 1
+      },
+      "license_files": [
+        "LICENSE",
+        "templates\\icons\\tabler-outline\\license-off.svg",
+        "templates\\icons\\tabler-outline\\license.svg"
+      ],
+      "license": "MIT",
+      "use": [
+        "complete presentation references",
+        "editable layouts",
+        "charts",
+        "tables",
+        "style previews"
+      ],
+      "validation_status": "public-reference",
+      "complete_example_directories": 21
+    },
+    {
+      "name": "presenton",
+      "files": 228,
+      "bytes": 32067727,
+      "extensions": {
+        ".svg": 137,
+        ".png": 61,
+        ".ttf": 15,
+        ".json": 9,
+        ".jpeg": 3,
+        "[none]": 2,
+        ".md": 1
+      },
+      "license_files": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "license": "Apache-2.0",
+      "use": [
+        "presentation themes",
+        "slot and layout references"
+      ],
+      "validation_status": "public-reference",
+      "theme_directories": 8
+    },
+    {
+      "name": "shadcn-ui",
+      "files": 527,
+      "bytes": 20439029,
+      "extensions": {
+        ".json": 367,
+        ".png": 149,
+        ".jpg": 8,
+        ".md": 2,
+        ".jpeg": 1
+      },
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "license": "MIT",
+      "use": [
+        "real interface composition",
+        "interface-like visual language"
+      ],
+      "validation_status": "public-reference"
+    }
+  ],
+  "totals": {
+    "files": 11596,
+    "bytes": 678209129
+  }
+}

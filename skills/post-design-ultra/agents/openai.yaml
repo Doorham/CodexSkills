@@ -1,0 +1,6 @@
+interface:
+  display_name: "Post Design Ultra"
+  short_description: "Contract, design, and QA posters, decks, PDFs, UI, and visuals"
+  default_prompt: "使用 $post-design-ultra；如果这是本对话首次启用，请先阅读 README.md，主动介绍它的核心能力和使用方式，不要只说已经准备好，然后再等待或处理我的设计任务。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,31 @@
+{
+  "component": "Microsoft Visual C++ runtime resolution",
+  "implementation": "vc_runtime.py",
+  "implementation_sha256": "bddc8c061c6299b889b3851b486c8a4a99cfbaa5d7ec4a28e1d1e66500521d63",
+  "download_when": "At installation only, if the required System32 runtime and verified private/cached runtime are unavailable.",
+  "system_reuse": "Use existing qualified System32 DLLs in place; no copying.",
+  "private_install": "Verify pinned SHA256 and Microsoft signature, extract with Windows expand.exe; never execute the Microsoft installer.",
+  "source_url": "https://download.visualstudio.microsoft.com/download/pr/ebdab8e5-1d7b-4d9f-a11b-cbb1720c3b12/843068991DAAA1F73AD9F6239BCE4D0F6A07A51F18C37EA2A867E9BECA71295C/VC_redist.x64.exe",
+  "source_sha256": "843068991daaa1f73ad9f6239bce4d0f6a07a51f18c37ea2a867e9beca71295c",
+  "source_bytes": 18731856,
+  "minimum_runtime_version": "14.51.36247.0",
+  "license_url": "https://aka.ms/VCRedistLicense",
+  "default_speech_dlls": [
+    "msvcp140.dll",
+    "vcruntime140.dll",
+    "vcruntime140_1.dll",
+    "vcomp140.dll"
+  ],
+  "dependencies": [
+    "Python standard library",
+    "Windows PowerShell 5.1",
+    "Windows expand.exe"
+  ],
+  "tests": {
+    "local_routes": "installer-test-antul1w0/report.json",
+    "real_download_route": "network-install-test-xciwtzd4/report.json"
+  },
+  "tested_scope": "Current Windows; missing system lookup simulated. Not a new-machine claim.",
+  "separate_vc_redist_payload_in_distribution": false,
+  "cpython_archive_note": "Official CPython archive remains unmodified and retains upstream runtime files."
+}

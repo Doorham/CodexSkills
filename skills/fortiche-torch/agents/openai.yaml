@@ -1,0 +1,4 @@
+interface:
+  display_name: "fortiche torch"
+  short_description: "调用专业知识库研究和设计 Fortiche／Arcane 绘画式三维风格"
+  default_prompt: "使用 $fortiche-torch，调用知识库设计或审查 Fortiche／Arcane 画风，保留本次已确认要求。"

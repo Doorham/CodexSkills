@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://internal.post-design-ultra/schemas/editability-report.schema.json",
+  "title": "Post Design Ultra editability report",
+  "type": "object",
+  "required": ["report_type", "source_pptx", "slides"],
+  "properties": {
+    "report_type": {"const": "editability-report", "x-origin": "pdu-extension"},
+    "source_pptx": {"type": "string", "minLength": 1, "x-origin": "pdu-extension"},
+    "slides": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["slide", "native_text", "native_shapes", "charts_tables", "independent_images", "flat_regions", "non_editable_content"], "properties": {
+      "slide": {"type": "integer", "minimum": 1},
+      "editability_priority": {"type": "string", "description": "Optional free text copied from the pre-build slide contract."},
+      "native_text": {"type": "integer", "minimum": 0},
+      "native_shapes": {"type": "integer", "minimum": 0},
+      "charts_tables": {"type": "integer", "minimum": 0},
+      "independent_images": {"type": "integer", "minimum": 0},
+      "flat_regions": {"type": "integer", "minimum": 0},
+      "non_editable_content": {"type": "array", "items": {"type": "string"}},
+      "notes": {"type": "array", "items": {"type": "string"}}
+    }}, "x-origin": "internal-md"}
+  },
+  "additionalProperties": true
+}

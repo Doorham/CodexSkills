@@ -1,0 +1,7 @@
+interface:
+  display_name: "Cinema DNA Single Frame"
+  short_description: "Create one cinematic frame in any aspect ratio"
+  default_prompt: "Use $cinema-dna-single-frame to turn this idea into one cinematic frame; default to 16:9 unless I specify another aspect ratio."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doorham_Seedance_Prompts"
+  short_description: "按我们的制片规范生成、校验并持续维护 Seedance 视频提示词"
+  default_prompt: "使用 $doorham-seedance-prompts，把我的执行分镜与参考素材转换成可直接生成的完整 Seedance 提示词。"

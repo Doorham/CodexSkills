@@ -1,0 +1,195 @@
+/*
+ * AEPuppetKeys - numeric AE keyframes, ExtendScript / ES3.
+ * Extracted from the executed Cheems performance writer; the generalized API
+ * has offline mock coverage, but has NOT itself been executed in AE.
+ *
+ * #include "keyframes.jsxinc"
+ * AEPuppetKeys.write(prop, 60, [
+ *   {frame: 0, value: [0,0], temporal: 'manual', spatial: 'linear',
+ *    inSpeed: 0, outSpeed: 120},
+ *   {frame: 15, value: [40,-10], temporal: 'auto', spatial: 'auto'},
+ *   {frame: 30, value: [80,0], temporal: 'manual', spatial: 'linear',
+ *    inSpeed: 120, outSpeed: 0}
+ * ]);
+ *
+ * Every key requires frame, value, temporal, and (for spatial properties)
+ * spatial. Frames may be negative/fractional; input is copied and sorted.
+ * Duplicate frames and an empty replacement are rejected before removal.
+ * temporal: 'auto' | 'manual' | 'linear' | 'hold'.
+ * spatial: 'auto' | 'manual' | 'linear'; it is independent of temporal mode.
+ * Manual temporal requires BOTH inSpeed and outSpeed. Each accepts a number
+ * broadcast across ease dimensions, or an array of exactly that dimension.
+ * inInfluence/outInfluence have the sole numeric default: 33.333333 percent.
+ * Manual spatial requires tangents: {in:[...], out:[...]}, matching 2D/3D.
+ * Spatial linear is an explicit request for zero spatial tangents; it does
+ * not force linear timing. Auto modes reject manual controls rather than
+ * silently ignoring them. Nonspatial properties reject all spatial fields.
+ *
+ * validate(prop,fps,keys) is read-only and returns the normalized plan.
+ * write(prop,fps,keys) validates the complete plan BEFORE removing old keys,
+ * writes all values, then interpolation, and verifies both auto flags.
+ * Validation cannot anticipate every AE runtime failure. Use a project copy
+ * or an undo group in the caller; this helper is not an atomic transaction.
+ * It never opens/saves/closes a project, touches another property, or renders.
+ */
+var AEPuppetKeys = (function () {
+    var DEFAULT_INFLUENCE = 33.333333;
+    var own = Object.prototype.hasOwnProperty;
+    var fields = {frame:1, value:1, temporal:1, spatial:1, inSpeed:1,
+        outSpeed:1, inInfluence:1, outInfluence:1, tangents:1};
+
+    function fail(message) { throw new Error("AEPuppetKeys: " + message); }
+    function has(object, key) { return own.call(object, key); }
+    function array(value) { return Object.prototype.toString.call(value) === "[object Array]"; }
+    function number(value) { return typeof value === "number" && isFinite(value); }
+    function copyVector(value, size, label) {
+        if (!array(value) || value.length !== size) fail(label + " requires " + size + " numbers");
+        var result = [], i;
+        for (i = 0; i < size; i++) {
+            if (!number(value[i])) fail(label + " contains a non-finite number");
+            result.push(value[i]);
+        }
+        return result;
+    }
+    function expand(value, size, label, isInfluence) {
+        var result = [], i;
+        if (number(value)) for (i = 0; i < size; i++) result.push(value);
+        else result = copyVector(value, size, label);
+        if (isInfluence) for (i = 0; i < size; i++) {
+            if (result[i] < 0.1 || result[i] > 100) fail(label + " must be within 0.1..100");
+        }
+        return result;
+    }
+    function info(prop) {
+        if (!prop || prop.canVaryOverTime === false) fail("property cannot be keyframed");
+        if (typeof PropertyValueType === "undefined" || typeof KeyframeInterpolationType === "undefined") {
+            fail("AE property and interpolation enums are required");
+        }
+        var t = prop.propertyValueType, dimension, spatial = false, easeDimension = 1;
+        if (t === PropertyValueType.OneD) dimension = 1;
+        else if (t === PropertyValueType.TwoD) { dimension = 2; easeDimension = 2; }
+        else if (t === PropertyValueType.ThreeD) { dimension = 3; easeDimension = 3; }
+        else if (t === PropertyValueType.TwoD_SPATIAL) { dimension = 2; spatial = true; }
+        else if (t === PropertyValueType.ThreeD_SPATIAL) { dimension = 3; spatial = true; }
+        else fail("supported property types are OneD, TwoD, ThreeD and spatial TwoD/ThreeD");
+        // AE spatial speed is a single magnitude, even for a 2D/3D position.
+        // Existing keys allow read-only confirmation before destructive work.
+        if (prop.numKeys > 0 && typeof prop.keyInTemporalEase === "function") {
+            var existing = prop.keyInTemporalEase(1).length;
+            if (existing !== easeDimension) fail("unexpected existing temporal-ease dimension " + existing);
+        }
+        return {dimension:dimension, spatial:spatial, easeDimension:easeDimension};
+    }
+    function interpolation(mode) {
+        if (mode === "auto" || mode === "manual") return KeyframeInterpolationType.BEZIER;
+        if (mode === "linear") return KeyframeInterpolationType.LINEAR;
+        if (mode === "hold") return KeyframeInterpolationType.HOLD;
+        fail("unknown temporal mode " + mode);
+    }
+    function validate(prop, fps, keys) {
+        var type = info(prop), normalized = [], i, j, source, key, field, tag;
+        if (!number(fps) || fps <= 0) fail("fps must be a positive finite number");
+        if (!array(keys) || keys.length === 0) fail("keys must be a nonempty array");
+        var methods = ["removeKey", "setValueAtTime", "setInterpolationTypeAtKey",
+            "setTemporalContinuousAtKey", "setTemporalAutoBezierAtKey",
+            "setTemporalEaseAtKey", "keyInTemporalEase", "keyTemporalAutoBezier"];
+        if (type.spatial) methods = methods.concat(["setSpatialContinuousAtKey",
+            "setSpatialAutoBezierAtKey", "setSpatialTangentsAtKey", "keySpatialAutoBezier"]);
+        for (i = 0; i < methods.length; i++) {
+            // Some ExtendScript host methods report typeof 'unknown'.
+            if (typeof prop[methods[i]] !== "function" && typeof prop[methods[i]] !== "unknown") {
+                fail("property is missing " + methods[i]);
+            }
+        }
+        for (i = 0; i < keys.length; i++) {
+            source = keys[i]; tag = "key " + (i + 1);
+            if (!source || typeof source !== "object" || array(source)) fail(tag + " must be an object");
+            for (field in source) if (has(source, field) && !has(fields, field)) fail(tag + " has unknown field " + field);
+            if (!number(source.frame) || !number(source.frame / fps)) fail(tag + " frame must be finite");
+            key = {frame:source.frame, time:source.frame / fps, temporal:source.temporal};
+            key.interpolation = interpolation(key.temporal);
+            if (typeof prop.isInterpolationTypeValid === "function" && !prop.isInterpolationTypeValid(key.interpolation)) {
+                fail(tag + " interpolation is unsupported by this property");
+            }
+            if (type.dimension === 1) {
+                if (!number(source.value)) fail(tag + " value must be one finite number");
+                key.value = source.value;
+            } else key.value = copyVector(source.value, type.dimension, tag + " value");
+            if (key.temporal === "manual") {
+                if (!has(source, "inSpeed") || !has(source, "outSpeed")) fail(tag + " manual timing requires explicit inSpeed and outSpeed");
+                key.inSpeed = expand(source.inSpeed, type.easeDimension, tag + " inSpeed", false);
+                key.outSpeed = expand(source.outSpeed, type.easeDimension, tag + " outSpeed", false);
+                key.inInfluence = expand(has(source, "inInfluence") ? source.inInfluence : DEFAULT_INFLUENCE, type.easeDimension, tag + " inInfluence", true);
+                key.outInfluence = expand(has(source, "outInfluence") ? source.outInfluence : DEFAULT_INFLUENCE, type.easeDimension, tag + " outInfluence", true);
+                if (type.spatial) for (j = 0; j < type.easeDimension; j++) {
+                    if (key.inSpeed[j] < 0 || key.outSpeed[j] < 0) fail(tag + " spatial speed must be a nonnegative magnitude");
+                }
+            } else {
+                var temporalFields = ["inSpeed", "outSpeed", "inInfluence", "outInfluence"];
+                for (j = 0; j < temporalFields.length; j++) if (has(source, temporalFields[j])) {
+                    fail(tag + " " + key.temporal + " timing cannot carry " + temporalFields[j]);
+                }
+            }
+            if (type.spatial) {
+                key.spatial = source.spatial;
+                if (key.spatial !== "auto" && key.spatial !== "manual" && key.spatial !== "linear") fail(tag + " requires an explicit spatial mode");
+                if (key.spatial === "manual") {
+                    if (!source.tangents || typeof source.tangents !== "object") fail(tag + " manual spatial mode requires tangents");
+                    for (field in source.tangents) if (has(source.tangents, field) && field !== "in" && field !== "out") fail(tag + " unknown tangent field " + field);
+                    key.inTangent = copyVector(source.tangents["in"], type.dimension, tag + " incoming tangent");
+                    key.outTangent = copyVector(source.tangents["out"], type.dimension, tag + " outgoing tangent");
+                } else {
+                    if (has(source, "tangents")) fail(tag + " tangents require manual spatial mode");
+                    if (key.spatial === "linear") {
+                        key.inTangent = []; key.outTangent = [];
+                        for (j = 0; j < type.dimension; j++) { key.inTangent.push(0); key.outTangent.push(0); }
+                    }
+                }
+            } else if (has(source, "spatial") || has(source, "tangents")) fail(tag + " nonspatial property cannot carry spatial controls");
+            normalized.push(key);
+        }
+        normalized.sort(function (a, b) { return a.frame - b.frame; });
+        for (i = 1; i < normalized.length; i++) {
+            if (normalized[i].time === normalized[i - 1].time) fail("duplicate frame/time " + normalized[i].frame);
+        }
+        return {fps:fps, spatial:type.spatial, dimension:type.dimension,
+            easeDimension:type.easeDimension, keys:normalized};
+    }
+    function write(prop, fps, keys) {
+        var plan = validate(prop, fps, keys), i, d, key, incoming, outgoing;
+        while (prop.numKeys > 0) prop.removeKey(prop.numKeys);
+        for (i = 0; i < plan.keys.length; i++) prop.setValueAtTime(plan.keys[i].time, plan.keys[i].value);
+        if (prop.numKeys !== plan.keys.length) fail("AE created an unexpected number of keys");
+        var result = {keyCount:plan.keys.length, temporalAutoFrames:[], spatialAutoFrames:[]};
+        for (i = 1; i <= prop.numKeys; i++) {
+            key = plan.keys[i - 1];
+            prop.setInterpolationTypeAtKey(i, key.interpolation, key.interpolation);
+            prop.setTemporalContinuousAtKey(i, key.temporal === "auto");
+            prop.setTemporalAutoBezierAtKey(i, key.temporal === "auto");
+            if (key.temporal === "manual") {
+                // Read the real AE ease dimension; never size by value.length.
+                d = prop.keyInTemporalEase(i).length;
+                if (d !== plan.easeDimension) fail("AE temporal-ease dimension changed at frame " + key.frame);
+                incoming = []; outgoing = [];
+                for (d = 0; d < plan.easeDimension; d++) {
+                    incoming.push(new KeyframeEase(key.inSpeed[d], key.inInfluence[d]));
+                    outgoing.push(new KeyframeEase(key.outSpeed[d], key.outInfluence[d]));
+                }
+                prop.setTemporalEaseAtKey(i, incoming, outgoing);
+            }
+            if (plan.spatial) {
+                prop.setSpatialContinuousAtKey(i, key.spatial === "auto");
+                prop.setSpatialAutoBezierAtKey(i, key.spatial === "auto");
+                if (key.spatial !== "auto") prop.setSpatialTangentsAtKey(i, key.inTangent, key.outTangent);
+            }
+            // Do not call temporal ease or spatial tangent setters after enabling
+            // that dimension's auto flag: either setter can replace automatic data.
+            if (prop.keyTemporalAutoBezier(i) !== (key.temporal === "auto")) fail("temporal auto readback mismatch at frame " + key.frame);
+            if (plan.spatial && prop.keySpatialAutoBezier(i) !== (key.spatial === "auto")) fail("spatial auto readback mismatch at frame " + key.frame);
+            if (key.temporal === "auto") result.temporalAutoFrames.push(key.frame);
+            if (plan.spatial && key.spatial === "auto") result.spatialAutoFrames.push(key.frame);
+        }
+        return result;
+    }
+    return {version:"1.0.0", validate:validate, write:write};
+}());

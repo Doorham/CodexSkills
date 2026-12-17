@@ -1,0 +1,3 @@
+interface:
+  display_name: "Blender_Director"
+  short_description: "独立制作或改稿 Blender 动画，交付可编辑工程或 FBX，也支持分镜协作与答疑"

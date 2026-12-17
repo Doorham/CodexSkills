@@ -1,0 +1,4 @@
+interface:
+  display_name: "魔兽世界 WA 与 FA"
+  short_description: "编写、迁移和排查 WeakAuras 与无限服 ForeverAuras 光环"
+  default_prompt: "用 $wow-auras 按我的游戏版本制作并验证光环。"

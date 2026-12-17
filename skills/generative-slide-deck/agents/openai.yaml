@@ -1,0 +1,7 @@
+interface:
+  display_name: "Overview 与 HTML 课件制作"
+  short_description: "设计或修改 Overview，或依据已采用的 Overview 制作 HTML 演示课件"
+  default_prompt: "Use $generative-slide-deck to design or refine an Overview, or create or revise HTML presentation pages from my adopted Overview using the authorized Image First workflow and original assets."
+
+policy:
+  allow_implicit_invocation: true

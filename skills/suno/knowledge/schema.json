@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "suno/knowledge/schema.json",
+  "title": "Suno public evidence entry front matter",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "verdict",
+    "dimensions",
+    "evidence",
+    "snapshot",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[PN][0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verdict": {
+      "enum": [
+        "positive",
+        "negative",
+        "partial"
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "arrangement": {
+          "$ref": "#/$defs/dim"
+        },
+        "structure": {
+          "$ref": "#/$defs/dim"
+        },
+        "timbre": {
+          "$ref": "#/$defs/dim"
+        },
+        "vocal": {
+          "$ref": "#/$defs/dim"
+        },
+        "lyrics": {
+          "$ref": "#/$defs/dim"
+        },
+        "mix": {
+          "$ref": "#/$defs/dim"
+        },
+        "originality": {
+          "$ref": "#/$defs/dim"
+        }
+      },
+      "not": {
+        "additionalProperties": {
+          "const": "unrated"
+        }
+      }
+    },
+    "evidence": {
+      "enum": [
+        "official",
+        "official-informed",
+        "community-guidance",
+        "community-tested",
+        "working-hypothesis",
+        "legacy",
+        "legacy-v5"
+      ]
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        }
+      }
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variety": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "style_influence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "weirdness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "audio_influence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_mode": {
+          "type": "boolean"
+        }
+      }
+    },
+    "bpm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "key": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "inherit": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "do_not_inherit": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "applies_to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "dim": {
+      "enum": [
+        "positive",
+        "negative",
+        "partial",
+        "unrated"
+      ]
+    }
+  }
+}

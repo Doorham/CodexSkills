@@ -1,0 +1,4 @@
+interface:
+  display_name: "电影摄影与布光"
+  short_description: "将构图、人物调度、明暗和景深转成可直接生成静帧的提示词"
+  default_prompt: "用 $cinematic-image-lighting 设计这场戏的机位、用光和虚实，保留已确认关系，给我完整生图提示词。"

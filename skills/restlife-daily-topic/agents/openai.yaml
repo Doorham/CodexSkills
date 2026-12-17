@@ -1,0 +1,7 @@
+interface:
+  display_name: "RestLife 今日主题"
+  short_description: "按需观察当日信号并统一 RestLife 生产题材"
+  default_prompt: "使用 $restlife-daily-topic 给我一个今日主题。"
+
+policy:
+  allow_implicit_invocation: true

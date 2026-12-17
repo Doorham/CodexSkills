@@ -1,0 +1,4 @@
+interface:
+  display_name: "巨构概念艺术"
+  short_description: "调用巨构知识库，设计文明级人工世界并分析尺度、构图及视觉表现"
+  default_prompt: "Use $megastructure-concept-art to design a believable civilization-scale megastructure image concept."

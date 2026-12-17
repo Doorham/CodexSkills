@@ -1,0 +1,33 @@
+# NOTICE
+
+本 Skill「suno」由 **Doorham** 编写，原创内容以 [CC BY 4.0](LICENSE) 授权。
+分发或再分发时，请保留本文件与 `LICENSE`，并说明是否做过修改。
+
+## 第三方来源
+
+| 来源 | 许可 | 影响本 Skill 的部分 | 本 Skill 的处理 |
+|---|---|---|---|
+| [MJorgin/suno-v6-cookbook](https://github.com/MJorgin/suno-v6-cookbook) | CC BY 4.0 | 四层配方结构、证据分级（official / community-tested / legacy）、模型路由思路 | 重组为 8 个中文专题文件；改写为可执行操作手册；新增中文可唱性、粤语咬字、v6 参数与额度、局部改词工作流 |
+| [mttkllr/suno-field-guide](https://github.com/mttkllr/suno-field-guide) | 无许可证文件（默认保留所有权利） | 仅借鉴概念：pop 重力井、强／弱标签、prompt 衰减、Extend／Assemble | 以中文重新表述，未逐字复制原文；具体措辞、章节编排与示例为自有内容 |
+| [eas4ai/suno_ai_meta_tags_guide](https://github.com/eas4ai/suno_ai_meta_tags_guide) | MIT | 标签分类学（结构 / 情绪 / 能量 / 乐器 / 人声 / 制作） | 裁剪并重写为 v6 可用的标签表 |
+| [bitwize-music-studio/claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-ai-music-skills) | CC0-1.0 | Skill 结构参考：证据标签、输出契约、安全边界 | 沿用结构，内容重写 |
+| [daveshap/suno](https://github.com/daveshap/suno) | 未核查 | 经典标签语法（v4 时代，legacy 参考） | 仅作为 legacy 提示，未采用具体文本 |
+| Suno 官方文档与帮助中心 | 站点条款 | 模型、参数、额度、编辑功能的事实依据 | 仅引用链接与事实，`08-sources-and-evidence.md` 标注核验日期 |
+
+其余资料（naqashmunir21/awesome-suno-prompts、ivy/suno-starter-kit、yzfly/awesome-music-prompts）仅作灵感索引，未复制内容。Reddit 经验按帖子链接引用，标注 `community` 与采样窗口。
+
+## 与上游的关系
+
+本 Skill 与上述项目的关系是「参考 + 重写」，不是逐字派生：上游提供概念、结构与证据分级方法；中文表述、章节编排、示例与提示词模板为自有内容。
+
+若上游作者认为某段表述构成不当使用，请指出具体位置，本 Skill 会改写或移除。
+
+## 署名不进产出
+
+许可与署名信息**只出现在安装与使用环节**（`LICENSE`、`NOTICE`、`SKILL.md` 的许可段），**不写进** Style、Exclude、歌词、参数或任何可粘贴产出，也不在每轮回答末尾重复。
+
+## 2026-10-27 修改说明
+
+1.4.0 保留作者与许可，按官方文档及可追溯社区资料重写通用创作、中文检查和排错指导；示例、预设与数值不宣称实测。具体本轮读取范围以 references/08-sources-and-evidence.md 为准，早期来源说明不等于本轮已核验。
+
+1.4.1：恢复独立通用的证据契约、字段与空索引，补回具体性阶梯、两类 brief 和六组教学对照；区分可选示例与全局要求。

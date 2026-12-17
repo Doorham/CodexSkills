@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://internal.post-design-ultra/schemas/design-contract.schema.json",
+  "title": "Post Design Ultra design contract",
+  "type": "object",
+  "required": ["contract_type", "id", "audience", "desired_action", "locked_information", "information_hierarchy", "density_limits", "visual_regions", "assets", "style_constraints", "outputs", "qa"],
+  "properties": {
+    "contract_type": {"const": "design-contract", "x-origin": "pdu-extension"},
+    "id": {"type": "string", "minLength": 1, "x-origin": "pdu-extension"},
+    "audience": {
+      "type": "object",
+      "required": ["primary", "viewing_context"],
+      "properties": {
+        "primary": {"type": "string", "minLength": 1},
+        "viewing_context": {"type": "string", "minLength": 1},
+        "prior_knowledge": {"type": "string"}
+      },
+      "x-origin": "internal-md"
+    },
+    "desired_action": {"type": "string", "minLength": 1, "x-origin": "internal-md"},
+    "locked_information": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["value", "status"],
+        "properties": {
+          "value": {"type": "string", "minLength": 1},
+          "status": {"enum": ["supplied", "verified", "unknown", "conflict"]},
+          "source": {"type": "string"}
+        }
+      },
+      "x-origin": "internal-md"
+    },
+    "information_hierarchy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["level", "content_role"],
+        "properties": {
+          "level": {"type": "integer", "minimum": 1},
+          "content_role": {"type": "string", "minLength": 1}
+        }
+      },
+      "x-origin": "internal-md"
+    },
+    "density_limits": {
+      "type": "object",
+      "required": ["primary_message_count", "body_word_budget"],
+      "properties": {
+        "primary_message_count": {"type": "integer", "minimum": 1},
+        "body_word_budget": {"type": "integer", "minimum": 0},
+        "minimum_text_size": {"type": "string", "minLength": 1}
+      },
+      "x-origin": "internal-md"
+    },
+    "visual_regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "purpose"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "purpose": {"type": "string", "minLength": 1},
+          "protected": {"type": "boolean"}
+        }
+      },
+      "x-origin": "internal-md"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "purpose", "source_status"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "purpose": {"type": "string", "minLength": 1},
+          "source_status": {"enum": ["supplied", "verified", "local-approved", "generated", "public-reference", "unknown"]},
+          "rights_status": {"type": "string"}
+        }
+      },
+      "x-origin": "internal-md"
+    },
+    "style_constraints": {
+      "type": "object",
+      "required": ["typography", "color_roles", "prohibited"],
+      "properties": {
+        "typography": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "color_roles": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "prohibited": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "x-origin": "internal-md"
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["format", "path"],
+        "properties": {
+          "format": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "role": {"type": "string"},
+          "editable": {"type": "boolean"}
+        }
+      },
+      "x-origin": "internal-md"
+    },
+    "qa": {
+      "type": "object",
+      "required": ["mechanical", "factual", "visual"],
+      "properties": {
+        "mechanical": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "factual": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "visual": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      },
+      "x-origin": "internal-md"
+    },
+    "assumptions": {"type": "array", "items": {"type": "string"}, "x-origin": "pdu-extension"},
+    "revision_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "reason"],
+        "properties": {"time": {"type": "string"}, "reason": {"type": "string"}}
+      },
+      "x-origin": "pdu-extension"
+    }
+  },
+  "additionalProperties": true
+}

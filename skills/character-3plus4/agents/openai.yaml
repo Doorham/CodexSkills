@@ -1,0 +1,4 @@
+interface:
+  display_name: "3+4／3+1 角色图"
+  short_description: "按角色结构选择无头3+4或有头3+1，保全身份、完整须发与服饰关系"
+  default_prompt: "使用 $character-3plus4，按角色结构选择无头3+4或有头3+1，沿用已定横版规格和我的审美要求，制作一张角色参考图。"
