@@ -29,7 +29,7 @@
 | [drama-coordinator](skills/drama-coordinator/SKILL.md) | 1.0.0 | 用于买量、品牌等短片的前期脚本和分镜设计，或把已有分镜、生成任务整理成离线 HTML 任务书 |
 | [fortiche-torch](skills/fortiche-torch/SKILL.md) | 1.0.0 | 调用 fortiche torch 知识库研究、设计、写提示词或诊断 Fortiche／Arcane 的绘画式三维风格 |
 | [generative-slide-deck](skills/generative-slide-deck/SKILL.md) | 0.10.1 | 设计或修改视觉 Overview，或依据已采用的视觉规范制作、改稿 HTML 演示页与课件 |
-| [gimage](skills/gimage/SKILL.md) | 2.6.2 | 为 GPT Image 2.6、2.5 和 2 撰写、改写和诊断生图提示词 |
+| [gimage](skills/gimage/SKILL.md) | 2.6.3 | 为 GPT Image 2.6、2.5 和 2 撰写、改写和诊断生图提示词 |
 | [megastructure-concept-art](skills/megastructure-concept-art/SKILL.md) | 1.0.0 | 调用巨构知识库，设计文明级人工世界、诊断巨构感或编写相关图像与视频提示词 |
 | [midjourney-prompts](skills/midjourney-prompts/SKILL.md) | 1.0.0 | 编写、修改和诊断 Midjourney 提示词，选择兼容的模型与参考，维护官方指引 |
 | [post-design-ultra](skills/post-design-ultra/SKILL.md) | 1.0.0 | 仅在明确调用时，为海报、演示、PDF、界面及混合视觉作品做设计、改稿或审查 |

@@ -2,9 +2,9 @@
 name: gimage
 description: 为 GPT Image 2.6、2.5 和 2 撰写、改写和诊断生图提示词。用于提示词交付、图中文字、多图参考规划、型号选择与参数答疑；不自动执行生图，不处理其他模型的专用语法。
 metadata:
-  version: "2.6.2"
-  verified_on: "2026-11-13"
-  updated_on: "2026-12-14"
+  version: "2.6.3"
+  verified_on: "2026-12-21"
+  updated_on: "2026-12-21"
 license: CC0-1.0
 ---
 
