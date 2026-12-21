@@ -3,7 +3,7 @@ name: doorham-seedance-prompts
 description: 根据自然语言、分镜或现稿撰写、局部修改和审查 Seedance 2.0／2.5 视频提示词，解答模型与 API 参数问题，排查生成故障，或维护本 Skill 和官方资料。兼容旧称 seedance-prompt-writer。
 license: Apache-2.0
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   authors: "GPT-6.1 Sol; Doorham"
 ---
 

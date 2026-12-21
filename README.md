@@ -24,7 +24,7 @@
 | [cinematic-image-lighting](skills/cinematic-image-lighting/SKILL.md) | 1.0.0 | 电影静帧摄影指导 |
 | [design-brief](skills/design-brief/SKILL.md) | 1.0.0 | 为电商详情页整理参数和素材、规划逐屏内容与美术，确认收口后交付 Updream（UD）Markdown 任务书 |
 | [doorham-kling-prompts](skills/doorham-kling-prompts/SKILL.md) | 1.0.0 | 编写、修订或审查可灵 Kling 图像与视频提示词，维护可灵官方模型指引 |
-| [doorham-seedance-prompts](skills/doorham-seedance-prompts/SKILL.md) | 1.0.1 | 根据自然语言、分镜或现稿撰写、局部修改和审查 Seedance 2.0／2.5 视频提示词，解答模型与 API 参数问题，排查生成故障，或维护本 Skill 和官方资料 |
+| [doorham-seedance-prompts](skills/doorham-seedance-prompts/SKILL.md) | 1.0.2 | 根据自然语言、分镜或现稿撰写、局部修改和审查 Seedance 2.0／2.5 视频提示词，解答模型与 API 参数问题，排查生成故障，或维护本 Skill 和官方资料 |
 | [douyin-downloader](skills/douyin-downloader/SKILL.md) | 1.0.0 | 下载用户指定的公开抖音视频 |
 | [drama-coordinator](skills/drama-coordinator/SKILL.md) | 1.0.0 | 用于买量、品牌等短片的前期脚本和分镜设计，或把已有分镜、生成任务整理成离线 HTML 任务书 |
 | [fortiche-torch](skills/fortiche-torch/SKILL.md) | 1.0.0 | 调用 fortiche torch 知识库研究、设计、写提示词或诊断 Fortiche／Arcane 的绘画式三维风格 |
