@@ -2,7 +2,7 @@
 name: midjourney-prompts
 description: 编写、修改和诊断 Midjourney 提示词，选择兼容的模型与参考，维护官方指引。仅索要提示词时不生图。
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Midjourney Prompts
@@ -19,9 +19,9 @@ The user's current instructions take precedence over Skill defaults. Preserve th
 
 ## Web settings for a new prompt
 
-Read the current model, aspect ratio and SD/HD selection from the available interface or current user evidence. Check the attachment roles and effective controls for this job. For example, Edit Model reference generation normally takes the first reference's ratio, so a matching account default alone cannot settle the ratio. See [web-workflows.md](references/web-workflows.md) for attachment menus, Alpha defaults, Editor, Draft and Thinking.
+Read the current model, aspect ratio and effective resolution (Draft, SD or HD) from the available interface or current user evidence. Check the attachment roles and effective controls for this job. For example, Edit Model reference generation normally takes the first reference's ratio, so a matching account default alone cannot settle the ratio. See [web-workflows.md](references/web-workflows.md) for attachment menus, Alpha defaults, Editor, Draft and Thinking.
 
-Omit duplicate `--v`, `--ar`, `--hd` or `--sd` only when the effective setting already carries the requested value. If a control differs or cannot be read, preserve the requirement with supported syntax or state the necessary UI choice outside the prompt. Use supplied settings and disclose only material uncertainty. An unavailable interface need not block writing. Discord prompts cannot rely on web selections.
+Omit duplicate `--v`, `--ar`, `--draft`, `--hd` or `--sd` only when the effective setting already carries the requested value. If a control differs or cannot be read, preserve the requirement with supported syntax or state the necessary UI choice outside the prompt. Use supplied settings and disclose only material uncertainty. An unavailable interface need not block writing. Discord prompts cannot rely on web selections.
 
 ## Prompt delivery for writing and revisions
 

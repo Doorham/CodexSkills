@@ -31,7 +31,7 @@
 | [generative-slide-deck](skills/generative-slide-deck/SKILL.md) | 0.10.1 | 设计或修改视觉 Overview，或依据已采用的视觉规范制作、改稿 HTML 演示页与课件 |
 | [gimage](skills/gimage/SKILL.md) | 2.6.3 | 为 GPT Image 2.6、2.5 和 2 撰写、改写和诊断生图提示词 |
 | [megastructure-concept-art](skills/megastructure-concept-art/SKILL.md) | 1.0.0 | 调用巨构知识库，设计文明级人工世界、诊断巨构感或编写相关图像与视频提示词 |
-| [midjourney-prompts](skills/midjourney-prompts/SKILL.md) | 1.0.0 | 编写、修改和诊断 Midjourney 提示词，选择兼容的模型与参考，维护官方指引 |
+| [midjourney-prompts](skills/midjourney-prompts/SKILL.md) | 1.0.1 | 编写、修改和诊断 Midjourney 提示词，选择兼容的模型与参考，维护官方指引 |
 | [post-design-ultra](skills/post-design-ultra/SKILL.md) | 1.0.0 | 仅在明确调用时，为海报、演示、PDF、界面及混合视觉作品做设计、改稿或审查 |
 | [read-premiere-project-fast](skills/read-premiere-project-fast/SKILL.md) | 1.0.0 | 不启动 Premiere，读取或对比本地及共享盘已保存的 .prproj 文件，提取序列、执行分镜、镜号、对白与素材引用，判断进度 |
 | [restlife-daily-topic](skills/restlife-daily-topic/SKILL.md) | 1.0.0 | 只在明确索要今日主题或当日 RestLife 统一选题时给一个场景，确认后展开世界 DNA 与提示词 |
