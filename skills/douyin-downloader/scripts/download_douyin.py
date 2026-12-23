@@ -1,5 +1,6 @@
 """Save a single public Douyin video on Windows."""
 import argparse
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -8,7 +9,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.request import getproxies, proxy_bypass
 
 
 DOUYIN = "https://www.douyin.com"
@@ -25,21 +27,79 @@ class DownloadError(Exception):
     pass
 
 
-def curl(url, *args, payload=None, timeout=18):
-    command = ["curl.exe", "--fail", "--silent", "--show-error", "--compressed",
-               "--connect-timeout", "8", "--max-time", str(timeout)]
-    if payload is not None:
-        command += ["--header", "Content-Type: application/json", "--data-binary", "@-"]
-    result = subprocess.run(
-        [*command, *args, url], capture_output=True,
-        input=json.dumps(payload).encode("utf-8") if payload is not None else None,
-        timeout=timeout + 5, check=False,
-    )
-    if result.returncode:
-        status = re.search(rb"returned error: (\d+)", result.stderr)
-        reason = f"HTTP {status[1].decode()}" if status else f"curl {result.returncode}"
-        raise DownloadError(reason)
-    return result.stdout
+class TransportError(DownloadError):
+    pass
+
+
+HTTP_WORKER = Path(__file__).with_name("http_transport.py")
+
+
+def run_http(spec, route, timeout, output):
+    spec = {**spec, "route": route, "read_timeout": timeout}
+    if output is not None:
+        output.unlink(missing_ok=True)
+    # A media response creates the part file only after its headers arrive.
+    # Limit that initial wait while allowing the rest of the transfer to finish.
+    initial_timeout = min(8, timeout) if output is not None else timeout
+    with subprocess.Popen([sys.executable, str(HTTP_WORKER)], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
+        try:
+            try:
+                stdout, _ = process.communicate(json.dumps(spec).encode("utf-8"), timeout=initial_timeout)
+            except subprocess.TimeoutExpired:
+                if output is None or not output.exists() or initial_timeout == timeout:
+                    raise
+                stdout, _ = process.communicate(timeout=timeout - initial_timeout)
+        except subprocess.TimeoutExpired as exc:
+            process.kill()
+            process.communicate()
+            raise TransportError("HTTP 请求超过时限，已终止网络进程") from exc
+    try:
+        response = json.loads(stdout)
+    except (ValueError, UnicodeError) as exc:
+        raise DownloadError("HTTP 客户端未返回有效结果，请核对 requests 依赖") from exc
+    if response.get("error"):
+        error = TransportError if response.get("retry_route") else DownloadError
+        raise error(response["error"])
+    if response["status"] in (502, 503, 504):
+        raise TransportError(f"HTTP {response['status']}")
+    if response["status"] >= 400:
+        raise DownloadError(f"HTTP {response['status']}")
+    return response
+
+
+def http_request(url, *, method="GET", headers=None, payload=None, output=None, timeout=18,
+                 follow_redirects=True, read_body=True, cookie_jar=None):
+    spec = {"url": url, "method": "POST" if payload is not None else method,
+            "headers": headers or {}, "payload": payload,
+            "output": str(output) if output is not None else None,
+            "follow_redirects": follow_redirects, "read_body": read_body,
+            "cookie_jar": str(cookie_jar) if cookie_jar is not None else None}
+    try:
+        return run_http(spec, "system", timeout, output)
+    except TransportError as exc:
+        proxies = getproxies()
+        if spec["method"] not in ("HEAD", "GET") or not (proxies.get("https") or proxies.get("all")):
+            raise
+        alternate = "proxy" if proxy_bypass(urlsplit(url).hostname) else "direct"
+        label = "已有 HTTPS 代理" if alternate == "proxy" else "直连"
+        print(f"系统网络路径失败（{exc}），尝试{label}。", file=sys.stderr, flush=True)
+        return run_http(spec, alternate, timeout, output)
+
+
+def short_link_target(url):
+    failures = []
+    for method in ("HEAD", "GET"):
+        try:
+            response = http_request(url, method=method, headers={"User-Agent": MOBILE_UA},
+                                    follow_redirects=False, read_body=False, timeout=8)
+            location = response.get("location")
+            if 300 <= response["status"] < 400 and location:
+                return urljoin(url, location)
+            failures.append(f"{method}: HTTP {response['status']}，未返回跳转地址")
+        except DownloadError as exc:
+            failures.append(f"{method}: {exc}")
+    raise DownloadError(f"抖音短链解析失败（{'；'.join(failures)}）。")
 
 
 def video_id(share_text):
@@ -52,12 +112,7 @@ def video_id(share_text):
         raise DownloadError("未找到抖音作品链接。")
     url = urlsplit(match[0])
     if url.hostname == "v.douyin.com":
-        try:
-            redirect = curl(url._replace(scheme="https", query="", fragment="").geturl(),
-                            "--head", "--output", os.devnull, "--write-out", "%{redirect_url}")
-        except DownloadError as exc:
-            raise DownloadError(f"抖音短链解析失败（{exc}）。") from exc
-        url = urlsplit(redirect.decode("utf-8"))
+        url = urlsplit(short_link_target(url._replace(scheme="https", query="", fragment="").geturl()))
     if url.hostname not in {"www.iesdouyin.com", "www.douyin.com"}:
         raise DownloadError("短链未跳转到可识别的抖音作品页。")
     if url.hostname == "www.douyin.com" and url.path.rstrip("/") in {"", "/jingxuan", "/discover"}:
@@ -73,7 +128,7 @@ def video_id(share_text):
 
 def share_page(content_id):
     url = f"https://www.iesdouyin.com/share/video/{content_id}/"
-    page = curl(url, "--user-agent", MOBILE_UA).decode("utf-8", errors="replace")
+    page = http_request(url, headers={"User-Agent": MOBILE_UA})["body"]
     match = re.search(r"window\._ROUTER_DATA\s*=\s*", page)
     if not match:
         raise DownloadError("分享页没有作品数据")
@@ -188,8 +243,9 @@ def browser_media(content_id, headless=True):
 
 
 def demo_api(content_id, cookie_jar):
-    def api(path, *args, payload=None):
-        data = json.loads(curl(f"{DEMO}/api/v1{path}", *args, payload=payload, timeout=35))
+    def api(path, payload=None):
+        response = http_request(f"{DEMO}/api/v1{path}", cookie_jar=cookie_jar, payload=payload, timeout=35)
+        data = json.loads(response["body"])
         if not data.get("success"):
             error = data.get("error") or {}
             code = error.get("code") or "unknown"
@@ -200,10 +256,8 @@ def demo_api(content_id, cookie_jar):
         credentials = api("/auth/demo")
         if not credentials.get("enabled"):
             raise DownloadError("DTK 演示账号当前不可用")
-        api("/auth/login", "--cookie-jar", str(cookie_jar),
-            payload={key: credentials[key] for key in ("username", "password")})
-        data = api("/parse?wait=25", "--cookie", str(cookie_jar),
-                   payload={"url": f"{DOUYIN}/video/{content_id}"})
+        api("/auth/login", payload={key: credentials[key] for key in ("username", "password")})
+        data = api("/parse?wait=25", payload={"url": f"{DOUYIN}/video/{content_id}"})
         if str(data.get("content_id", "")) != content_id:
             raise DownloadError("演示接口未返回与链接对应的作品")
         if data.get("is_private") or data.get("is_deleted"):
@@ -230,16 +284,18 @@ def save_video(media, part, content_id):
         if link.scheme != "https" or not (link.hostname or "").endswith(CDN_SUFFIXES):
             continue
         try:
-            curl(url, "--location", "--proto-redir", "=https", "--max-redirs", "4",
-                 "--referer", f"{DOUYIN}/video/{content_id}", "--user-agent", MOBILE_UA,
-                 "--output", str(part), timeout=30)
+            http_request(url, headers={"Referer": f"{DOUYIN}/video/{content_id}",
+                                       "User-Agent": MOBILE_UA}, output=part, timeout=30)
             if media["size_bytes"] and part.stat().st_size != media["size_bytes"]:
                 raise DownloadError("下载体积与解析结果不符")
-            probe = subprocess.run(
-                ["ffprobe", "-v", "error", "-show_entries",
-                 "format=duration:stream=codec_type,codec_name,width,height",
-                 "-of", "json", str(part)], capture_output=True, timeout=15, check=False,
-            )
+            try:
+                probe = subprocess.run(
+                    ["ffprobe", "-v", "error", "-show_entries",
+                     "format=duration:stream=codec_type,codec_name,width,height",
+                     "-of", "json", str(part)], capture_output=True, timeout=15, check=False,
+                )
+            except subprocess.TimeoutExpired as exc:
+                raise DownloadError("ffprobe 校验超时") from exc
             if probe.returncode:
                 raise DownloadError("ffprobe 无法读取下载文件")
             info = json.loads(probe.stdout)
@@ -248,11 +304,20 @@ def save_video(media, part, content_id):
             duration = float(info["format"]["duration"])
             if not video.get("width") or not video.get("height") or duration <= 0:
                 raise DownloadError("文件没有有效的视频轨")
-            if media["duration_ms"] and abs(duration - media["duration_ms"] / 1000) > 1:
-                raise DownloadError("下载时长与作品信息不符")
-            return {"duration": duration, "width": video["width"], "height": video["height"],
-                    "video_codec": video.get("codec_name"),
-                    "audio": any(s.get("codec_type") == "audio" for s in streams)}
+            result = {"duration": duration, "width": video["width"], "height": video["height"],
+                      "video_codec": video.get("codec_name"),
+                      "audio": any(s.get("codec_type") == "audio" for s in streams)}
+            if media["duration_ms"]:
+                declared_duration = media["duration_ms"] / 1000
+                difference = duration - declared_duration
+                if abs(difference) > 1:
+                    # The public playwm endpoint may append a roughly three-second platform tail.
+                    if not (link.path.rstrip("/").endswith("/playwm") and 2.5 <= difference <= 3.5):
+                        raise DownloadError(f"下载时长 {duration:.2f} 秒与作品标注 {declared_duration:.2f} 秒不符")
+                    result.update(declared_duration=declared_duration,
+                                  duration_difference=round(difference, 3),
+                                  duration_note="平台 playwm 媒体比作品标注长约三秒，保留完整下载文件")
+            return result
         except (DownloadError, ValueError, KeyError) as exc:
             last_error = str(exc)
     raise DownloadError(f"视频下载或校验失败（{last_error}）。")
@@ -295,15 +360,18 @@ def downloads_folder():
 
 
 def download(args):
-    for dependency in ("curl.exe", "ffprobe"):
-        if not shutil.which(dependency):
-            raise DownloadError(f"找不到本机命令 {dependency}。")
+    if not shutil.which("ffprobe"):
+        raise DownloadError("找不到本机命令 ffprobe。")
+    if importlib.util.find_spec("requests") is None:
+        raise DownloadError("缺少 requests，请用运行本脚本的 Python 安装 requests。")
+    print("正在解析作品链接。", file=sys.stderr, flush=True)
     content_id = video_id(args.share_text)
     folder = (args.output_dir if args.output_dir is not None else downloads_folder()).resolve()
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".douyin-", dir=folder) as temp:
         temp = Path(temp)
         try:
+            print(f"正在读取作品 {content_id} 的公开分享页。", file=sys.stderr, flush=True)
             media = share_page(content_id)
         except DownloadError as share_error:
             print(f"抖音分享页解析失败（{share_error}），改用本机浏览器。", file=sys.stderr)
@@ -320,6 +388,7 @@ def download(args):
                     raise DownloadError(f"DTK 演示接口解析失败（{demo_error}）。") from demo_error
         path = output_path(folder, media["title"], content_id)
         part = temp / "video.mp4"
+        print(f"已解析作品，正在下载及校验视频（{media['resolver']}）。", file=sys.stderr, flush=True)
         info = save_video(media, part, content_id)
         part.rename(path)  # Windows rename fails if another download has claimed the path.
     return {"path": str(path), "content_id": content_id, "author": media["author"],
